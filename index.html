@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POR Hub - Email Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 350px;
+        }
+        h1 { color: #ff9900; } /* Tông màu cam đen đặc trưng */
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-create { background-color: #ff9900; color: black; }
+        .btn-code { background-color: #444; color: white; }
+        .btn-enter { background-color: #28a745; color: white; }
+        button:hover { opacity: 0.8; }
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: #222;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>POR <span style="background:#ff9900; color:black; border-radius:3px; padding:0 5px;">Hub</span></h1>
+    
+    <button class="btn-create" onclick="generateEmail()">1. Tạo Email Ảo</button>
+    <p id="display-email" style="font-size: 0.9em; color: #aaa;">Chưa có email</p>
+
+    <hr style="border: 0.5px solid #444;">
+
+    <button class="btn-code" onclick="getCode()">2. Lấy Mã Xác Thực</button>
+    <input type="text" id="otp-input" placeholder="Nhập mã xác thực tại đây">
+
+    <button class="btn-enter" onclick="goToWeb()">3. Truy Cập Website</button>
+</div>
+
+<script>
+    // Hàm giả lập tạo email
+    function generateEmail() {
+        const randomName = Math.random().toString(36).substring(7);
+        const email = randomName + "@tempmail.com";
+        document.getElementById('display-email').innerText = "Email của bạn: " + email;
+        alert("Đã tạo email: " + email);
+    }
+
+    // Hàm giả lập lấy mã (Trong thực tế cần kết nối API)
+    function getCode() {
+        const fakeOTP = Math.floor(100000 + Math.random() * 900000);
+        alert("Mã xác thực của bạn là: " + fakeOTP);
+        document.getElementById('otp-input').value = fakeOTP;
+    }
+
+    // Hàm kiểm tra và chuyển hướng
+    function goToWeb() {
+        const otp = document.getElementById('otp-input').value;
+        if(otp !== "") {
+            window.location.href = "https://share.google/sqZ2j1PrIoNF1uu1A";
+        } else {
+            alert("Vui lòng thực hiện bước 2 để lấy mã xác thực!");
+        }
+    }
+</script>
+
+</body>
+  </html>
+
